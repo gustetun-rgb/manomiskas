@@ -12,12 +12,15 @@ export default function Home() {
 
     const map = new Map({
       container: mapContainer.current,
+
       style: {
         version: 8,
         sources: {
           osm: {
             type: "raster",
-            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+            tiles: [
+              "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+            ],
             tileSize: 256,
             attribution: "© OpenStreetMap contributors",
           },
@@ -30,17 +33,20 @@ export default function Home() {
           },
         ],
       },
+
       center: [23.9, 54.7],
       zoom: 8,
     });
 
     map.addControl(new NavigationControl(), "top-right");
 
-    return () => map.remove();
+    return () => {
+      map.remove();
+    };
   }, []);
 
   return (
-    <main style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+    <main>
       <h1>🌲 Mano Miškas</h1>
       <p>Senelių miško gyvūnų stebėjimai</p>
 
@@ -50,8 +56,6 @@ export default function Home() {
           width: "100%",
           height: "500px",
           marginTop: "20px",
-          borderRadius: "12px",
-          overflow: "hidden",
         }}
       />
     </main>
