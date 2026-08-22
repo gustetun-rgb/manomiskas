@@ -12,7 +12,7 @@ export default function Home() {
 
     const map = new Map({
       container: mapContainer.current,
-      style: style: {
+      style: {
   version: 8,
   sources: {
     osm: {
