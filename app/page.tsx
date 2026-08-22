@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import maplibregl from "maplibre-gl";
+import { Map, NavigationControl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 export default function Home() {
@@ -10,14 +10,14 @@ export default function Home() {
   useEffect(() => {
     if (!mapContainer.current) return;
 
-    const map = new maplibregl.Map({
+    const map = new Map({
       container: mapContainer.current,
       style: "https://demotiles.maplibre.org/style.json",
       center: [23.9, 54.7],
       zoom: 8,
     });
 
-    map.addControl(new maplibregl.NavigationControl(), "top-right");
+    map.addControl(new NavigationControl(), "top-right");
 
     return () => map.remove();
   }, []);
@@ -39,4 +39,5 @@ export default function Home() {
       />
     </main>
   );
+}
 }
